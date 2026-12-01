@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    # Значения можно переопределить переменными окружения (см. .env.example / docker-compose.yml)
+    url: ${DB_URL:jdbc:mysql://localhost:3306/fridge_tracker?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:change-me}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # update удобен для учебного проекта; для продакшена лучше миграции (Flyway/Liquibase)
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT — секрет хранится как обычная строка (минимум 32 символа для HS256).
+# ОБЯЗАТЕЛЬНО задайте свой через переменную JWT_SECRET вне разработки.
+jwt:
+  secret: ${JWT_SECRET:dev-only-secret-change-me-in-production-0123456789abcdef}
+  expiration-ms: 86400000   # 24 часа
+
+server:
+  port: 8080
+
+# Swagger UI: http://localhost:8080/swagger-ui.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+    try-it-out-enabled: true
+  api-docs:
+    path: /v3/api-docs
