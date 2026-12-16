@@ -11,6 +11,7 @@ function errorText(error, fallback) {
   return error instanceof Error && error.message ? error.message : fallback
 }
 
+// Thunk представляет асинхронную команду. Он вызывает API и переводит Promise в pending/fulfilled/rejected.
 // mode: 'all' | 'expiring' | 'expired'
 export const fetchItems = createAsyncThunk(
   'items/fetchItems',
@@ -70,6 +71,7 @@ const itemsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      // pending показывает начало запроса и запоминает выбранный режим фильтрации.
       .addCase(fetchItems.pending, (state, action) => {
         // при повторной загрузке таблицу не прячем под спиннер
         if (state.status !== 'succeeded') {
@@ -78,6 +80,7 @@ const itemsSlice = createSlice({
         state.mode = action.meta.arg ?? 'all'
         state.error = null
       })
+      // fulfilled получает уже готовый массив DTO от backend и заменяет им список.
       .addCase(fetchItems.fulfilled, (state, action) => {
         state.status = 'succeeded'
         state.items = action.payload ?? []
@@ -109,6 +112,7 @@ const itemsSlice = createSlice({
         state.actionError = null
         state.deletingId = action.meta.arg
       })
+      // После DELETE состояние обновляется локально: удалённую запись убираем из массива.
       .addCase(deleteItem.fulfilled, (state, action) => {
         state.actionError = null
         state.deletingId = null

@@ -2,6 +2,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { fetchProducts as fetchProductsRequest } from '../api'
 
+// createAsyncThunk разбивает асинхронную загрузку на lifecycle-состояния pending/fulfilled/rejected.
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async (_, { rejectWithValue }) => {

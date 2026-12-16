@@ -41,6 +41,7 @@ function emptyForm() {
   }
 }
 
+// toPayload() преобразует значения controlled-формы в типы, ожидаемые DTO backend.
 function toPayload(form) {
   return {
     productId: Number(form.productId),
@@ -84,6 +85,7 @@ export default function ItemsPage() {
   const quantityValid = Number(form.quantity) >= 1 && Number(form.quantity) <= 1000
   const deletePending = deletingId != null
 
+  // При первом входе на страницу загружаются обе таблицы только если они ещё не запрашивались.
   useEffect(() => {
     if (itemsStatus === 'idle') {
       dispatch(fetchItems())
@@ -98,6 +100,7 @@ export default function ItemsPage() {
     setForm((current) => ({ ...current, [name]: value }))
   }
 
+  // Клик по строке копирует DTO в форму, превращая таблицу в интерфейс редактирования.
   function selectRow(item) {
     setSelectedId(item.id)
     setForm({
@@ -109,6 +112,7 @@ export default function ItemsPage() {
     })
   }
 
+  // action возвращает fulfilled/rejected и позволяет сразу обновить таблицу после POST-запроса.
   async function onAdd() {
     const action = await dispatch(createItem(toPayload({ ...form, productId })))
     if (createItem.fulfilled.match(action)) {
@@ -117,6 +121,7 @@ export default function ItemsPage() {
     }
   }
 
+  // Обновление передаёт id записи отдельным полем и остальные данные в теле PUT-запроса.
   async function onUpdate() {
     if (selectedId == null) {
       return

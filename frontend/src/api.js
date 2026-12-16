@@ -2,6 +2,7 @@
 import { getToken, logout, setNotice } from './auth'
 import { readError } from './http'
 
+// Общий HTTP-слой: формирует заголовки, вызывает backend и нормализует ошибки для Redux/UI.
 async function request(path, options = {}) {
   const headers = {}
   const token = getToken()
@@ -19,6 +20,7 @@ async function request(path, options = {}) {
     throw new Error('Нет связи с сервером')
   }
 
+  // 401 означает, что JWT отсутствует, истёк или перестал быть действительным.
   if (response.status === 401) {
     logout()
     setNotice('Сессия истекла, войдите снова')

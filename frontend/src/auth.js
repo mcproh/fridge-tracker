@@ -4,6 +4,7 @@ import { readError } from './http'
 const SESSION_KEY = 'fridge_session'
 const NOTICE_KEY = 'fridge_notice'
 
+// readSession() является границей с localStorage: остальные функции получают готовый объект сессии.
 function readSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY))
@@ -39,6 +40,7 @@ export function takeNotice() {
   return text
 }
 
+// Общий протокол входа и регистрации: запрос, обработка ответа, сохранение сессии.
 async function authRequest(path, body, fallback) {
   let response
   try {

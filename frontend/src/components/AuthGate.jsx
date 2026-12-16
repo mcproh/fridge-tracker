@@ -2,6 +2,7 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { isLoggedIn } from '../auth'
 
+// Гостевые маршруты недоступны пользователю с сохранённым JWT.
 export function GuestRoute() {
   if (isLoggedIn()) {
     return <Navigate to="/items" replace />
@@ -9,6 +10,7 @@ export function GuestRoute() {
   return <Outlet />
 }
 
+// Проверка выполняется на клиенте для навигации; backend всё равно проверяет JWT на каждом запросе.
 export function PrivateRoute() {
   if (!isLoggedIn()) {
     return <Navigate to="/login" replace />

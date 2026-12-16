@@ -59,12 +59,14 @@ export default function ProductsPage() {
   const products = useSelector((state) =>
     selectFilteredProducts(state, query, fridgeName, categoryName))
 
+  // Данные загружаются один раз при первом открытии страницы, если Redux ещё в состоянии idle.
   useEffect(() => {
     if (status === 'idle') {
       dispatch(fetchProducts())
     }
   }, [dispatch, status])
 
+  // useTable управляет строками и сортировкой; фильтрация уже выполнена через Redux-селектор.
   const table = useTable({
     features,
     columns,

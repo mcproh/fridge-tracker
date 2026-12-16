@@ -1,6 +1,7 @@
 // Селекторы читают Redux-состояние и формируют отфильтрованные или сокращённые данные.
 import { createSelector } from '@reduxjs/toolkit'
 
+// Базовый селектор достаёт нужную часть глобального state и ничего в него не изменяет.
 export const selectItems = (state) => state.items.items
 
 export const selectItemsMode = (state) => state.items.mode
@@ -19,6 +20,7 @@ export const selectProductsStatus = (state) => state.products.status
 
 export const selectProductsError = (state) => state.products.error
 
+// createSelector мемоизирует результат: пересчёт происходит только при изменении входных данных.
 export const selectSelectedItem = createSelector(
   [selectItems, (_state, id) => id],
   (items, id) => items.find((item) => item.id === id) ?? null,
@@ -56,6 +58,7 @@ export const selectCategoryOptions = createSelector(
   (products) => distinctOptions(products, 'categoryName', 'Все категории'),
 )
 
+// Селектор собирает текстовый поиск, холодильник и категорию в один фильтр для страницы.
 export const selectFilteredProducts = createSelector(
   [
     selectProducts,

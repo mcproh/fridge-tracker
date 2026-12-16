@@ -7,6 +7,7 @@ import Login from './pages/Login'
 import ProductsPage from './pages/ProductsPage'
 import Register from './pages/Register'
 
+// Маршруты вложены друг в друга: Outlet вставляет дочернюю страницу в родительский layout.
 export const router = createBrowserRouter([
   { path: '/', element: <HomeRedirect /> },
   {
