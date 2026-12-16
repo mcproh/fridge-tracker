@@ -66,6 +66,9 @@ const itemsSlice = createSlice({
     status: 'idle',
     error: null,
     actionError: null,
+    // Отдельные флаги привязывают pending/fulfilled/rejected к конкретным CRUD-кнопкам.
+    isCreating: false,
+    isUpdating: false,
     deletingId: null,
   },
   reducers: {},
@@ -73,10 +76,8 @@ const itemsSlice = createSlice({
     builder
       // pending показывает начало запроса и запоминает выбранный режим фильтрации.
       .addCase(fetchItems.pending, (state, action) => {
-        // при повторной загрузке таблицу не прячем под спиннер
-        if (state.status !== 'succeeded') {
-          state.status = 'loading'
-        }
+        // Любая загрузка содержимого показывает общий спиннер страницы.
+        state.status = 'loading'
         state.mode = action.meta.arg ?? 'all'
         state.error = null
       })
@@ -90,22 +91,30 @@ const itemsSlice = createSlice({
         state.status = 'failed'
         state.error = action.payload || 'Не удалось загрузить содержимое'
       })
+      // pending create/update/delete разблокирует связь страницы с состоянием асинхронного action.
       .addCase(createItem.pending, (state) => {
+        state.isCreating = true
         state.actionError = null
       })
+      // fulfilled и rejected обязательно снимают флаг загрузки для текущей операции.
       .addCase(createItem.fulfilled, (state) => {
+        state.isCreating = false
         state.actionError = null
       })
       .addCase(createItem.rejected, (state, action) => {
+        state.isCreating = false
         state.actionError = action.payload
       })
       .addCase(updateItem.pending, (state) => {
+        state.isUpdating = true
         state.actionError = null
       })
       .addCase(updateItem.fulfilled, (state) => {
+        state.isUpdating = false
         state.actionError = null
       })
       .addCase(updateItem.rejected, (state, action) => {
+        state.isUpdating = false
         state.actionError = action.payload
       })
       .addCase(deleteItem.pending, (state, action) => {
@@ -113,6 +122,7 @@ const itemsSlice = createSlice({
         state.deletingId = action.meta.arg
       })
       // После DELETE состояние обновляется локально: удалённую запись убираем из массива.
+      // DELETE обновляет store локально: после успеха удалённая строка исчезает из массива.
       .addCase(deleteItem.fulfilled, (state, action) => {
         state.actionError = null
         state.deletingId = null

@@ -12,6 +12,11 @@ export const selectItemsError = (state) => state.items.error
 
 export const selectItemsActionError = (state) => state.items.actionError
 
+// Эти селекторы читают флаги async-thunk из itemsSlice для привязки к кнопкам UI.
+export const selectIsCreating = (state) => state.items.isCreating
+
+export const selectIsUpdating = (state) => state.items.isUpdating
+
 export const selectDeletingId = (state) => state.items.deletingId
 
 export const selectProducts = (state) => state.products.items

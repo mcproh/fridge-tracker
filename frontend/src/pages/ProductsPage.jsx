@@ -1,4 +1,5 @@
-// Экран справочника продуктов: поиск, фильтры и сортируемая таблица.
+// Экран справочника продуктов: вторая таблица использует библиотеку TanStack Table.
+// Кастомные columns и sortingFeature демонстрируют программное управление таблицей через state.
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
@@ -14,6 +15,9 @@ import ErrorMessage from '../components/ErrorMessage'
 import Field from '../components/Field'
 import Select from '../components/Select'
 import Spinner from '../components/Spinner'
+import Box from '@mui/material/Box'
+import Paper from '@mui/material/Paper'
+import Typography from '@mui/material/Typography'
 import { fetchProducts } from '../store/productsSlice'
 import {
   selectCategoryOptions,
@@ -131,9 +135,11 @@ export default function ProductsPage() {
   const filtersEmpty = query === '' && fridgeName === '' && categoryName === ''
 
   return (
-    <>
-      <h1>Продукты</h1>
-      <form className="form" onSubmit={(event) => event.preventDefault()}>
+    <Box>
+      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 700 }}>
+        Продукты
+      </Typography>
+      <Paper component="form" className="form" elevation={1} onSubmit={(event) => event.preventDefault()} sx={{ p: 2 }}>
         <Field
           label="Поиск"
           name="query"
@@ -167,8 +173,8 @@ export default function ProductsPage() {
         <Button onClick={() => dispatch(fetchProducts())} disabled={status === 'loading'}>
           Обновить
         </Button>
-      </form>
+      </Paper>
       {tableBody}
-    </>
+    </Box>
   )
 }

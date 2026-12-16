@@ -5,6 +5,9 @@ import { register } from '../auth'
 import Button from '../components/Button'
 import ErrorMessage from '../components/ErrorMessage'
 import Field from '../components/Field'
+import Container from '@mui/material/Container'
+import Paper from '@mui/material/Paper'
+import Typography from '@mui/material/Typography'
 
 export default function Register() {
   const navigate = useNavigate()
@@ -31,9 +34,10 @@ export default function Register() {
   }
 
   return (
-    <form className="login" onSubmit={onSubmit}>
-      <h1>Регистрация</h1>
-      <ErrorMessage message={error} />
+    <Container maxWidth="xs" sx={{ py: 8 }}>
+      <Paper component="form" onSubmit={onSubmit} elevation={2} sx={{ p: 4, display: 'grid', gap: 2 }}>
+        <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>Регистрация</Typography>
+        <ErrorMessage message={error} />
       <Field label="Имя" name="firstName" value={form.firstName} onChange={changeField} />
       <Field label="Фамилия" name="lastName" value={form.lastName} onChange={changeField} />
       <Field
@@ -51,10 +55,11 @@ export default function Register() {
         onChange={changeField}
         autoComplete="new-password"
       />
-      <Button type="submit" loading={loading}>Создать аккаунт</Button>
-      <p className="hint">
-        Уже есть аккаунт? <Link to="/login">Вход</Link>
-      </p>
-    </form>
+        <Button type="submit" loading={loading}>Создать аккаунт</Button>
+        <Typography variant="body2">
+          Уже есть аккаунт? <Link to="/login">Вход</Link>
+        </Typography>
+      </Paper>
+    </Container>
   )
 }

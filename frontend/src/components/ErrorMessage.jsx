@@ -1,11 +1,14 @@
-// Показывает ошибку только если сообщение передано родительским компонентом.
+// MUI Alert централизует визуальное и семантическое отображение ошибок.
+// Компонент ничего не запрашивает сам: Redux или auth передают ему готовый текст.
+import Alert from '@mui/material/Alert'
+
 export default function ErrorMessage({ message }) {
   if (!message) {
     return null
   }
   return (
-    <p className="error" role="alert">
+    <Alert severity="error" sx={{ mb: 1 }}>
       {message}
-    </p>
+    </Alert>
   )
 }

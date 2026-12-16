@@ -1,6 +1,16 @@
 // Основной экран CRUD-записей: форма редактирования и таблица содержимого.
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import Table from '@mui/material/Table'
+import TableBody from '@mui/material/TableBody'
+import TableCell from '@mui/material/TableCell'
+import TableContainer from '@mui/material/TableContainer'
+import TableHead from '@mui/material/TableHead'
+// Первая таблица использует классический компонентный подход Material UI.
+import TableRow from '@mui/material/TableRow'
+import Box from '@mui/material/Box'
+import Paper from '@mui/material/Paper'
+import Typography from '@mui/material/Typography'
 import Button from '../components/Button'
 import ErrorMessage from '../components/ErrorMessage'
 import Field from '../components/Field'
@@ -17,6 +27,8 @@ import {
   selectItemsError,
   selectItemsMode,
   selectItemsStatus,
+  selectIsCreating,
+  selectIsUpdating,
   selectProductOptions,
   selectProductsError,
   selectProductsStatus,
@@ -76,6 +88,8 @@ export default function ItemsPage() {
   const productsError = useSelector(selectProductsError)
   const productOptions = useSelector(selectProductOptions)
   const deletingId = useSelector(selectDeletingId)
+  const isCreating = useSelector(selectIsCreating)
+  const isUpdating = useSelector(selectIsUpdating)
   const isLoading = useSelector(selectIsLoading)
   const [selectedId, setSelectedId] = useState(null)
   const [form, setForm] = useState(emptyForm)
@@ -158,44 +172,46 @@ export default function ItemsPage() {
     itemsBody = (
       <>
         <ErrorMessage message={actionError} />
-        <table className="selectable">
-          <thead>
-            <tr>
-              <th>Продукт</th>
-              <th>Категория</th>
-              <th>Холодильник</th>
-              <th>Количество</th>
-              <th>Годен до</th>
-              <th>Осталось</th>
-              <th>Статус</th>
-              <th>Комментарий</th>
-              <th>Добавил</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.length === 0 ? (
-              <tr>
-                <td colSpan={9}>Ничего нет</td>
-              </tr>
-            ) : items.map((item) => (
-              <tr
-                key={item.id}
-                className={rowClass(item, selectedItem?.id === item.id)}
-                onClick={() => selectRow(item)}
-              >
-                <td>{item.productName}</td>
-                <td>{item.categoryName}</td>
-                <td>{item.fridgeName}</td>
-                <td>{item.quantity} {unitLabel(item.unit)}</td>
-                <td>{item.expiryDate}</td>
-                <td>{daysText(item.daysLeft)}</td>
-                <td>{STATUS_LABELS[item.status] ?? item.status}</td>
-                <td>{item.comment || ''}</td>
-                <td>{item.addedByFullName}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <TableContainer>
+          <Table className="selectable" size="small">
+            <TableHead>
+              <TableRow>
+                <TableCell>Продукт</TableCell>
+                <TableCell>Категория</TableCell>
+                <TableCell>Холодильник</TableCell>
+                <TableCell>Количество</TableCell>
+                <TableCell>Годен до</TableCell>
+                <TableCell>Осталось</TableCell>
+                <TableCell>Статус</TableCell>
+                <TableCell>Комментарий</TableCell>
+                <TableCell>Добавил</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {items.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={9}>Ничего нет</TableCell>
+                </TableRow>
+              ) : items.map((item) => (
+                <TableRow
+                  key={item.id}
+                  className={rowClass(item, selectedItem?.id === item.id)}
+                  onClick={() => selectRow(item)}
+                >
+                  <TableCell>{item.productName}</TableCell>
+                  <TableCell>{item.categoryName}</TableCell>
+                  <TableCell>{item.fridgeName}</TableCell>
+                  <TableCell>{item.quantity} {unitLabel(item.unit)}</TableCell>
+                  <TableCell>{item.expiryDate}</TableCell>
+                  <TableCell>{daysText(item.daysLeft)}</TableCell>
+                  <TableCell>{STATUS_LABELS[item.status] ?? item.status}</TableCell>
+                  <TableCell>{item.comment || ''}</TableCell>
+                  <TableCell>{item.addedByFullName}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       </>
     )
   } else {
@@ -207,14 +223,16 @@ export default function ItemsPage() {
   }
 
   return (
-    <>
-      <h1>Содержимое холодильника</h1>
+    <Box>
+      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 700 }}>
+        Содержимое холодильника
+      </Typography>
 
       {itemsStatus === 'succeeded' && productsStatus === 'failed' ? (
         <ErrorMessage message={productsError || 'Не удалось загрузить продукты'} />
       ) : null}
 
-      <form className="form" onSubmit={(event) => event.preventDefault()}>
+      <Paper component="form" className="form" elevation={1} onSubmit={(event) => event.preventDefault()} sx={{ p: 2 }}>
         <Select
           label="Продукт"
           name="productId"
@@ -255,13 +273,17 @@ export default function ItemsPage() {
         <div className="actions">
           <Button
             onClick={onAdd}
-            disabled={isLoading || deletePending || !productId || !form.expiryDate || !quantityValid}
+            // isCreating приходит из createItem.pending/fulfilled/rejected через Redux.
+            loading={isCreating}
+            disabled={isLoading || isUpdating || deletePending || !productId || !form.expiryDate || !quantityValid}
           >
             Добавить
           </Button>
           <Button
             onClick={onUpdate}
-            disabled={isLoading || deletePending || selectedId == null || !quantityValid}
+            // isUpdating привязан отдельно, поэтому обновление не блокирует создание визуально.
+            loading={isUpdating}
+            disabled={isLoading || isCreating || deletePending || selectedId == null || !quantityValid}
           >
             Обновить
           </Button>
@@ -269,9 +291,9 @@ export default function ItemsPage() {
             Удалить
           </Button>
         </div>
-      </form>
+      </Paper>
 
-      <div className="filters">
+      <Box className="filters">
         <Button onClick={() => showMode('all')} disabled={itemsStatus === 'loading' || deletePending}>
           Всё содержимое
         </Button>
@@ -282,9 +304,9 @@ export default function ItemsPage() {
           Просрочено
         </Button>
         <span className="hint">Показано: {MODE_LABELS[mode]}</span>
-      </div>
+      </Box>
 
       {itemsBody}
-    </>
+    </Box>
   )
 }
