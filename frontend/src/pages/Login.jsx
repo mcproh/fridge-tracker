@@ -8,6 +8,8 @@ import Field from '../components/Field'
 import Container from '@mui/material/Container'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
+import Box from '@mui/material/Box'
+import AcUnitRoundedIcon from '@mui/icons-material/AcUnitRounded'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -30,9 +32,24 @@ export default function Login() {
   }
 
   return (
-    <Container maxWidth="xs" sx={{ py: 8 }}>
-      <Paper component="form" onSubmit={onSubmit} elevation={2} sx={{ p: 4, display: 'grid', gap: 2 }}>
-        <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>Вход</Typography>
+    <Container maxWidth="xs" sx={{ py: { xs: 5, sm: 9 } }}>
+      <Paper
+        component="form"
+        onSubmit={onSubmit}
+        elevation={0}
+        sx={{
+          p: 4,
+          display: 'grid',
+          gap: 2,
+          border: '1px solid',
+          borderColor: 'rgba(25,118,163,.18)',
+          boxShadow: '0 18px 50px rgba(21,90,120,.14)',
+        }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, color: 'primary.main' }}>
+          <AcUnitRoundedIcon />
+          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>Вход в холодильник</Typography>
+        </Box>
         {notice ? <Typography color="success.main">{notice}</Typography> : null}
         <ErrorMessage message={error} />
         <Field

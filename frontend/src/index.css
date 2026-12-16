@@ -1,5 +1,13 @@
 /* Базовая страница браузера: сброс отступа и белый фон. */
 body {
   margin: 0;
-  background: #fff;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.78), transparent 45%),
+    repeating-linear-gradient(135deg, rgba(115,190,210,.07) 0 1px, transparent 1px 18px),
+    #eef7fa;
+}
+
+* {
+  box-sizing: border-box;
 }

@@ -136,10 +136,16 @@ export default function ProductsPage() {
 
   return (
     <Box>
-      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 700 }}>
+      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 800, color: 'text.primary' }}>
         Продукты
       </Typography>
-      <Paper component="form" className="form" elevation={1} onSubmit={(event) => event.preventDefault()} sx={{ p: 2 }}>
+      <Paper
+        component="form"
+        className="form"
+        elevation={0}
+        onSubmit={(event) => event.preventDefault()}
+        sx={{ p: 2.5, mb: 2, border: '1px solid', borderColor: 'rgba(25,118,163,.14)', boxShadow: '0 10px 28px rgba(21,90,120,.08)' }}
+      >
         <Field
           label="Поиск"
           name="query"

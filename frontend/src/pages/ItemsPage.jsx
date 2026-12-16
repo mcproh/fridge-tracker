@@ -224,7 +224,7 @@ export default function ItemsPage() {
 
   return (
     <Box>
-      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 700 }}>
+      <Typography variant="h5" component="h1" sx={{ mb: 2, fontWeight: 800, color: 'text.primary' }}>
         Содержимое холодильника
       </Typography>
 
@@ -232,7 +232,13 @@ export default function ItemsPage() {
         <ErrorMessage message={productsError || 'Не удалось загрузить продукты'} />
       ) : null}
 
-      <Paper component="form" className="form" elevation={1} onSubmit={(event) => event.preventDefault()} sx={{ p: 2 }}>
+      <Paper
+        component="form"
+        className="form"
+        elevation={0}
+        onSubmit={(event) => event.preventDefault()}
+        sx={{ p: 2.5, mb: 2, border: '1px solid', borderColor: 'rgba(25,118,163,.14)', boxShadow: '0 10px 28px rgba(21,90,120,.08)' }}
+      >
         <Select
           label="Продукт"
           name="productId"
@@ -273,7 +279,6 @@ export default function ItemsPage() {
         <div className="actions">
           <Button
             onClick={onAdd}
-            // isCreating приходит из createItem.pending/fulfilled/rejected через Redux.
             loading={isCreating}
             disabled={isLoading || isUpdating || deletePending || !productId || !form.expiryDate || !quantityValid}
           >
@@ -281,7 +286,6 @@ export default function ItemsPage() {
           </Button>
           <Button
             onClick={onUpdate}
-            // isUpdating привязан отдельно, поэтому обновление не блокирует создание визуально.
             loading={isUpdating}
             disabled={isLoading || isCreating || deletePending || selectedId == null || !quantityValid}
           >
@@ -293,7 +297,7 @@ export default function ItemsPage() {
         </div>
       </Paper>
 
-      <Box className="filters">
+      <Box className="filters" sx={{ p: 1.25, borderRadius: 2, backgroundColor: 'rgba(255,255,255,.72)' }}>
         <Button onClick={() => showMode('all')} disabled={itemsStatus === 'loading' || deletePending}>
           Всё содержимое
         </Button>
