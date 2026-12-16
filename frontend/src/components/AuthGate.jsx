@@ -1,3 +1,4 @@
+// Защита маршрутов: перенаправляет авторизованного или гостевого пользователя.
 import { Navigate, Outlet } from 'react-router-dom'
 import { isLoggedIn } from '../auth'
 

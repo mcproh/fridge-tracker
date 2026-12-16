@@ -1,3 +1,4 @@
+// Состояние записей холодильника и асинхронные операции CRUD.
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import {
   createItem as createItemRequest,

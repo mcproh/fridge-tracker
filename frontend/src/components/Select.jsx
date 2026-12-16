@@ -1,3 +1,4 @@
+// Универсальный выпадающий список для options вида { value, label }.
 export default function Select({ label, name, value, onChange, options }) {
   return (
     <label>

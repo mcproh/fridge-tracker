@@ -1,3 +1,4 @@
+// Корневой компонент только запускает маршрутизатор приложения.
 import { RouterProvider } from 'react-router-dom'
 import { router } from './routes'
 

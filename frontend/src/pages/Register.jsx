@@ -1,3 +1,4 @@
+// Форма регистрации собирает профиль и передаёт его в auth.register.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../auth'

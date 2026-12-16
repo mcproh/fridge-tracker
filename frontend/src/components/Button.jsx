@@ -1,3 +1,4 @@
+// Универсальная кнопка с общими состояниями загрузки и блокировки.
 import Spinner from './Spinner'
 
 export default function Button({

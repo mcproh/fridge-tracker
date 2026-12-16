@@ -1,3 +1,4 @@
+// Основной экран CRUD-записей: форма редактирования и таблица содержимого.
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import Button from '../components/Button'

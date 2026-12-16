@@ -1,3 +1,4 @@
+// Авторизация и сессионные данные: login/register сохраняют ответ backend в localStorage.
 import { readError } from './http'
 
 const SESSION_KEY = 'fridge_session'

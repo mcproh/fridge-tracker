@@ -1,3 +1,4 @@
+// Форма входа отправляет данные в auth.login и переходит на /items после успеха.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { login, takeNotice } from '../auth'

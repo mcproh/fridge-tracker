@@ -1,3 +1,4 @@
+// Все защищённые запросы к backend проходят через request и добавляют JWT-токен.
 import { getToken, logout, setNotice } from './auth'
 import { readError } from './http'
 

@@ -1,3 +1,4 @@
+// Селекторы читают Redux-состояние и формируют отфильтрованные или сокращённые данные.
 import { createSelector } from '@reduxjs/toolkit'
 
 export const selectItems = (state) => state.items.items

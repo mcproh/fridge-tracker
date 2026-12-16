@@ -1,3 +1,4 @@
+// Показывает ошибку только если сообщение передано родительским компонентом.
 export default function ErrorMessage({ message }) {
   if (!message) {
     return null

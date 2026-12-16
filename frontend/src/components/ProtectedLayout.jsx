@@ -1,3 +1,4 @@
+// Общая оболочка авторизованной части: навигация, имя пользователя и выход.
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { getUser, logout } from '../auth'
 

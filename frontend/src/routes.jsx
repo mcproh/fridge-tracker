@@ -1,3 +1,4 @@
+// Таблица адресов приложения и правила доступа для гостевых и авторизованных страниц.
 import { createBrowserRouter } from 'react-router-dom'
 import { GuestRoute, HomeRedirect, PrivateRoute } from './components/AuthGate'
 import ProtectedLayout from './components/ProtectedLayout'

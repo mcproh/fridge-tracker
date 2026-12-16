@@ -1,3 +1,4 @@
+// Состояние справочника продуктов; загрузка выполняется отдельным thunk-ом.
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { fetchProducts as fetchProductsRequest } from '../api'
 
